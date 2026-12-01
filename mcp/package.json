@@ -1,0 +1,10 @@
+{
+  "name": "google-maps-scraper-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency standalone MCP bridge for Google Maps Scraper",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "gmaps-scraper-mcp": "./index.js"
+  }
+}

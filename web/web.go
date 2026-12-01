@@ -136,6 +136,9 @@ func New(svc *Service, addr string, apiKey ...string) (*Server, error) {
 		ans.download(w, r)
 	})
 
+	// mcp remote server route (Streamable HTTP)
+	mux.HandleFunc("/mcp", ans.mcpHandler)
+
 	handler := securityHeaders(ans.authMiddleware(mux))
 	ans.srv.Handler = handler
 
@@ -790,8 +793,8 @@ func (s *Server) authMiddleware(next http.Handler) http.Handler {
 		}
 
 		// Unauthorized:
-		// API routes return JSON 401
-		if strings.HasPrefix(r.URL.Path, "/api/") {
+		// API and MCP routes return JSON 401
+		if strings.HasPrefix(r.URL.Path, "/api/") || r.URL.Path == "/mcp" {
 			renderJSON(w, http.StatusUnauthorized, apiError{
 				Code:    http.StatusUnauthorized,
 				Message: "Unauthorized: invalid or missing API key. Provide via X-API-Key or Authorization header.",
